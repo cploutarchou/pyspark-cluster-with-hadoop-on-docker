@@ -55,6 +55,7 @@ ADD /build/docker/hadoop/conf/hdfs-site.xml $HADOOP_HOME/etc/hadoop/hdfs-site.xm
 ADD /build/docker/hadoop/conf/mapred-site.xml $HADOOP_HOME/etc/hadoop/mapred-site.xml
 ADD /build/docker/hadoop/conf/yarn-site.xml $HADOOP_HOME/etc/hadoop/yarn-site.xml
 
+RUN $HADOOP_HOME/bin/hdfs namenode -format -y
 
 CMD echo 0.0.0.0  localhost >> /etc/hosts; supervisord -n;
 CMD ["/etc/build.sh", "-d"]
